@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+shot-*.png
+dbg*.mjs
+dbg-*.png
+mob.mjs
+verify.mjs
+.env
+.DS_Store
