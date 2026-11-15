@@ -7,3 +7,5 @@ mob.mjs
 verify.mjs
 .env
 .DS_Store
+entry.mjs
+.device.json
