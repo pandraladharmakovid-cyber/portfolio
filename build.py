@@ -1,6 +1,5 @@
-import json, base64, pathlib, re
+import json, pathlib
 root = pathlib.Path('/home/user/portfolio')
-img = json.load(open(root/'data/img.json'))
 tpl = (root/'index.template.html').read_text()
 
 LINKS = {
@@ -84,18 +83,10 @@ data_script = '<script>window.__PROJECTS=%s;window.__SKILLS=%s;window.__LINKS=%s
  json.dumps(PROJECTS), json.dumps(SKILLS), json.dumps(LINKS))
 
 out = tpl
-for k,v in img.items():
-    out = out.replace('{{%s}}'%k.upper(), v)
 for k,v in LINKS.items():
     out = out.replace('{{%s}}'%k, v)
-# foreground cutouts -> data uri
-fgmap = {'fg-grass':'fg-grass.webp','fg-pine':'fg-pine.webp','fg-sakura':'fg-sakura.webp','fg-lantern':'fg-lantern.webp','fg-leaves':'fg-leaves.webp','fg-bush':'fg-bush.webp'}
-for key,fn in fgmap.items():
-    b = (root/'public/lib'/fn).read_bytes()
-    uri = 'data:image/webp;base64,'+base64.b64encode(b).decode()
-    out = out.replace('lib/'+fn, uri)
 out = out.replace('{{DATA_SCRIPT}}', data_script)
 assert '{{' not in out, 'unreplaced placeholder'
 (root/'public/index.html').write_text(out)
 print('index.html bytes', len(out))
-print('projects', len(PROJECTS), 'skill fruits', sum(len(g['items']) for g in SKILLS))
+print('projects', len(PROJECTS), 'skill plaques', sum(len(g['items']) for g in SKILLS))

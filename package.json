@@ -1,15 +1,17 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "python3 build.py",
+    "preview": "python3 -m http.server 5174 --directory public"
   },
   "keywords": [],
-  "author": "",
+  "author": "Pandrala Dharma Kovidh",
   "license": "ISC",
-  "description": "",
+  "description": "Cinematic portfolio of Pandrala Dharma Kovidh \u2014 photoreal night orchard, project doors, hanging skill plaques.",
   "devDependencies": {
-    "playwright": "^1.65.1"
-  }
+    "playwright": "^1.65.1",
+    "vercel": "^65.16.0"
+  },
+  "private": true
 }
