@@ -1,7 +1,8 @@
 # Pandrala Dharma Kovidh — Portfolio
 
 A cinematic, single-page portfolio built as a night orchard: a scroll-driven WebGL camera walk,
-ten project **doors** (three featured), a **skill tree** with thirty hanging fruits, a photo gallery,
+fifteen project **doors** (three featured) carved as real 3D geometry — each with a lit room behind it —
+a **skill tree** with thirty hanging fruits,
 and a contact afterlight. Animation grammar after the Kage reference: staged preloader that opens
 like a gate, Catmull-Rom camera rig, bloom / chromatic-aberration / grain / vignette post chain,
 ember + leaf particles, custom cursor, word-mask reveals, foreground cutout stages, and a no-WebGL
