@@ -63,19 +63,25 @@ function buildBackdrop(){
   document.documentElement.style.setProperty('--env', "url('assets/env-night.jpg')");
 }
 function buildDoors3D(){
-  const doorM=new THREE.MeshBasicMaterial({map:WORLD.tex.door});
-  const frameM=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.7,metalness:.25});
+  /* real 3D stone-arch doors with a lit room behind them (see doors3d.js).
+     Geometry and materials only: the leaf node is handed to the existing rig, so the
+     open/close motion below is unchanged. */
+  const kit=window.__KOVIDH_DOORS3D;
   const n=PROJECTS.length;
   for(let i=0;i<n;i++){
     const side=i%2?1:-1;const row=Math.floor(i/2);
     const z=-12-row*5;const x=side*5.6;
     const grp=new THREE.Group();
-    const frame=new THREE.Mesh(new THREE.BoxGeometry(2.9,4.7,.4),frameM);frame.position.y=2.35;grp.add(frame);
-    const leaf=new THREE.Mesh(new THREE.PlaneGeometry(2.4,4.2),doorM);
-    leaf.geometry.translate(1.2,0,0);leaf.position.set(-1.2,2.35,.24);
-    grp.add(leaf);
-    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tx(texGlow('rgba(120,180,255,.8)','rgba(60,120,220,.25)')),blending:THREE.AdditiveBlending,depthWrite:false}));
-    glow.scale.set(3.4,4.4,1);glow.position.set(0,2.4,.1);glow.material.opacity=0;grp.add(glow);
+    let leaf,glow;
+    if(kit){
+      const d=kit.build(i);
+      grp.add(d.root);leaf=d.leaf;
+      /* one warm glow per doorway, additive, so the interior reads at a distance */
+      glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tx(texGlow('rgba(255,190,120,.85)','rgba(224,110,50,.28)')),blending:THREE.AdditiveBlending,depthWrite:false}));
+      glow.scale.set(3.1,4.2,1);glow.position.set(0,2.7,-.2);glow.material.opacity=0;grp.add(glow);
+    }else{
+      leaf=new THREE.Group();glow=new THREE.Sprite(new THREE.SpriteMaterial({opacity:0}));
+    }
     grp.position.set(x,-1.2,z);grp.rotation.y=side>0?-0.32:0.32;
     if(PROJECTS[i]&&PROJECTS[i].featured)grp.scale.setScalar(1.22);
     grp.userData={leaf,glow,idx:i,open:0,target:0};
